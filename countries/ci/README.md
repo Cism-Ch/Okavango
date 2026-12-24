@@ -11,27 +11,44 @@ Sources were checked on 2026-12-24. Items marked "not confirmed" or "to verify" 
 
 | ID type | Issuer | Format (length, characters) | Checksum? | Source |
 |---|---|---|---|---|
-| National ID card (CNI) / Numéro National d'Identification (NNI) | ONECI | Not published by ONECI in the sources checked. [Smile ID docs][smile-ci-id] list 11 digits (`[0-9]{11}`) or 1 letter + 10 digits (`[A-Za-z][0-9]{10}`) for the NNI on new CNIs, or the document number on CNIs issued before late 2020 (provider claim, to verify) | Not confirmed | [ONECI NNI note][oneci-nni], [Smile ID coverage][smile-ci-id] |
-| Resident card (Carte de résident) | ONECI | Not published by ONECI in the sources checked. [Smile ID docs][smile-ci-id] list 11 digits or 1 letter + 10 digits for new Resident IDs, or the document number before late 2020 (provider claim, to verify) | Not confirmed | [ONECI][oneci], [Smile ID coverage][smile-ci-id] |
-| Voter card (carte d'électeur) | Commission Électorale Indépendante (CEI) | Not confirmed. The CEI site was unreachable when checked | Not confirmed | [CEI][cei] |
-| Passport (passeport) | Ministry of Foreign Affairs | Not confirmed | Not confirmed | [Official passport document list][passport-docs] |
+| Numéro National d'Identification (NNI) / new biometric Carte Nationale d'Identité (CNI) | ONECI | ONECI describes the NNI as an 11-character alphanumeric code printed on the back of the new CNI. ONECI gives no character set or format specification in the sources checked. [Smile ID docs][smile-ci-id] list two provider-observed patterns: 11 digits (`[0-9]{11}`) or 1 letter + 10 digits (`[A-Za-z][0-9]{10}`) (provider claim, to verify) | Not published | [ONECI NNI note][oneci-nni], [ONECI NNI note 2023][oneci-nni-2023], [Smile ID coverage][smile-ci-id] |
+| Old-format CNI | ONECI | Superseded by the new CNI. The [CEI form guide][cei-guide] (2023) gives an illustrative old-format number of `C` followed by 10 digits; it is an example, not a specification. Old-card validity and accepted formats to verify | Not published | [CEI form guide][cei-guide] |
+| Carte de résident (resident card) | ONECI | Not published by ONECI in the sources checked. [Smile ID docs][smile-ci-id] list 11 digits or 1 letter + 10 digits for new Resident IDs, or the document number before late 2020 (provider claim, to verify) | Not confirmed | [ONECI][oneci], [Smile ID coverage][smile-ci-id] |
+| Voter card (carte d'électeur) | Commission Électorale Indépendante (CEI) | Not published as a specification. The [CEI form guide][cei-guide] gives the illustrative voter-number example `V 0000 0001 01`. CEI published a 2025 card-distribution notice, but direct page checks failed earlier; re-verify | Not confirmed | [CEI][cei], [CEI form guide][cei-guide], [CEI 2025 notice][cei-2025] |
+| Passport (passeport biométrique) | Ministry of Foreign Affairs | Not confirmed from the issuer. CEI refers to the "passeport biométrique" for voters abroad. The official document list gives application requirements, not the number format | Not confirmed | [Official passport document list][passport-docs], [CEI 2025 notice][cei-2025] |
 | Driver's licence (permis de conduire) | Ministry of Transport / DGTTC | Not confirmed | Not confirmed | [DGTTC][dgttc], [Service Public procedure][service-public-permis] |
+| Attestation d'identité (supporting identity document) | To verify | Not confirmed. Listed by Didit as a supported document and accepted by DGCMU for CMU enrolment | Not confirmed | [Didit Côte d'Ivoire][didit-ci], [DGCMU][dgcmu] |
 
-**NNI notes**
+**NNI and document notes**
 
-- The NNI is unique to each individual. ONECI says it is assigned on renewal or first request of a CNI, at birth, or at border crossings, and that its use is mandatory for public acts and documents under decree n°2019-461 of 22 May 2019 ([ONECI NNI note][oneci-nni]).
-- ONECI lists the CNI, resident card, CEDEAO resident card and other residence documents among its products ([ONECI][oneci]).
-- Smile ID's `NATIONAL_ID_NO_PHOTO` and `RESIDENT_ID_NO_PHOTO` checks use the NNI for cards issued after late 2020 and the document number for earlier cards ([Smile ID coverage][smile-ci-id]).
+- The NNI is unique to each individual. ONECI says it is assigned on renewal or first request of a CNI, at birth, or at border crossings, and that its use is mandatory for public acts and documents under decree n°2019-461 of 22 May 2019 ([ONECI NNI note][oneci-nni]). ONECI also links the NNI to the Registre National des Personnes Physiques (RNPP) ([ONECI NNI note 2023][oneci-nni-2023]).
+- [Smile ID coverage][smile-ci-id] documents `NATIONAL_ID_NO_PHOTO` and `RESIDENT_ID_NO_PHOTO` checks using the NNI for cards issued after late 2020 and the document number for earlier cards (provider claim).
+- ONECI lists the CNI, resident card, CEDEAO resident card, provisional residence title, temporary resident card and residence certificate among its products ([ONECI][oneci]). Which of these are accepted as identity documents for KYC is still to verify.
+- The [CEI form guide][cei-guide] distinguishes old-format CNI numbers from the new 11-digit NNI example. Both are illustrative examples; an official ONECI/CEI format specification was not found.
+- DGCMU accepts the CNI, passport, attestation d'identité or driving licence for nationals; consular card or residence title for non-nationals; birth certificate, school card or student card for minors; and a sworn declaration with witnesses where no administrative document exists ([DGCMU][dgcmu]).
+- Didit lists 6 document types: carte nationale d'identité, passeport, permis de conduire, carte d'assuré (CMU), attestation d'identité and carte d'identité scolaire. It states that no government database check is connected (page updated 26 November 2026) ([Didit Côte d'Ivoire][didit-ci]). Document-capture coverage is not the same as a primary ID type; the CNAM/CMU card and school card are supporting documents to confirm with the issuer.
 
 ## 2. Verification providers
 
+Summary only. Detailed signup requirements and solo-developer sandbox checks belong in [docs/providers.md](../../docs/providers.md) once a Côte d'Ivoire section exists. In alphabetical order. A listing is not a recommendation.
+
 | Provider | ID types covered | Sandbox? | Docs |
 |---|---|---|---|
-| Smile ID | National ID (without photo) and Resident ID (without photo) via Basic or Enhanced KYC; document verification covers Ivorian documents | Provider offers a sandbox; solo-developer eligibility not confirmed in sources checked | [Côte d'Ivoire coverage][smile-ci], [ID-number coverage][smile-ci-id], [Document coverage for Africa][smile-africa-docs] |
-| Didit | 6 document types: carte nationale d'identité, passeport, permis de conduire, carte d'assuré (CMU), attestation d'identité and carte d'identité scolaire. No government database check connected (page updated 26 November 2026) | Yes: free sandbox with a daily allowance; page says credit applies to work-email sign-ups | [Didit Côte d'Ivoire][didit-ci] |
+| CheckID | Regional provider; claims Côte d'Ivoire CNI and West African passports (vendor claim, to verify) | Not confirmed; API docs were unreachable on 2026-12-24 | [CheckID docs][checkid] |
+| Didit | 6 document types: CNI, passport, driving licence, CMU card, attestation d'identité, school ID card; no government database check connected | Yes: free sandbox with a daily allowance; page says credit applies to work-email sign-ups | [Didit Côte d'Ivoire][didit-ci] |
+| ONECI Connect (ONECI, built by Synelia) | Government-source check: NNI lookup against the RNPP with face or fingerprint capture and consent; yes/no result. Covers people registered in the RNPP; non-nationals and residence titles not covered yet | Sandbox access and per-verification pricing mentioned; access requires an ONECI convention and pilot scoping. In production with notaries and banks SGCI, UBA and BGFI; CNPS pilot | [ONECI Connect][oneci-connect] |
+| Prembly (IdentityPass) | Côte d'Ivoire national ID card (CNI) and resident card; API endpoint `civ_national_id` | Not confirmed in sources checked | [Prembly KYC guide][prembly-kyc] |
+| Smile ID | National ID (without photo) and Resident ID (without photo) via Basic or Enhanced KYC; document verification covers Ivorian documents | Provider offers a sandbox; solo-developer eligibility not confirmed in sources checked | [Smile ID Côte d'Ivoire][smile-ci], [ID-number coverage][smile-ci-id], [Document coverage for Africa][smile-africa-docs] |
+| Trinsic | Côte d'Ivoire National ID Lookup (database check, Beta): NNI against government records | Test environment documented; permission/registration required before activation, cost on contact, hosted UI supported | [Trinsic Côte d'Ivoire lookup][trinsic-ci], [Trinsic integration docs][trinsic-docs] |
+| Verita | Local/WAEMU provider; claims biometric CNI, passport, driving licence, residence card, CNAM card and address evidence; business checks include RCCM, CEPICI IDU and taxpayer number; human review | Not documented publicly; access via scoping/pilot and contact | [Verita Côte d'Ivoire][verita] |
 | Youverify | Côte d'Ivoire national ID card (new and old formats) and resident card | Not confirmed in sources checked | [Youverify government ID guide][youverify-gov-id] |
-| Prembly | Côte d'Ivoire national ID card (CNI) and resident card; API check endpoint for Ivorian national ID (`civ_national_id`) | Not confirmed in sources checked | [Prembly KYC guide][prembly-kyc] |
-| Trinsic | Côte d'Ivoire National ID Lookup (NNI against government records), marked Beta | Not confirmed; registration collects business details and reviews use | [Trinsic Côte d'Ivoire lookup][trinsic-ci] |
+
+**Provider notes**
+
+- **ONECI Connect** is the closest thing found to an official government-record channel. It is a product of ONECI implemented by Synelia; the RNPP remains with ONECI and Synelia says it stores no personal or biometric data. The provider says it covers people registered in the RNPP and that extension to residence titles is on ONECI's roadmap ([ONECI Connect][oneci-connect]).
+- **Trinsic** documentation lists a test-environment flow and requires permission before activation; pricing is on contact ([Trinsic integration docs][trinsic-docs]).
+- **Dojah**'s public country-coverage page checked on 2026-12-24 does not list Côte d'Ivoire ([Dojah coverage][dojah-coverage]). QoreID and global document-only vendors (for example Sumsub, Veriff, Onfido/Entrust, Regula) were not reviewed for Côte d'Ivoire coverage.
+- **CheckID**'s site and API docs failed to load during checks; its Côte d'Ivoire coverage remains unverified ([CheckID docs][checkid]).
 
 ## 3. Payment rails
 
@@ -39,51 +56,133 @@ Payment providers and rails are research only and not part of the current implem
 
 | Rail (bank transfer, mobile money, card…) | Operator | Cross-border? | Docs |
 |---|---|---|---|
-| Mobile money / e-money | 4 authorised e-money institutions (28 February 2026): Moov Money Côte d'Ivoire (Moov Money), Orange Money Côte d'Ivoire (Orange Money), MTN Mobile Financial Services Côte d'Ivoire (MTN MoMo) and Djogana Pay (Pe Ya Pay) | To verify | [BCEAO e-money page][bceao-emoney], [BCEAO Côte d'Ivoire list 2026][bceao-ci-list] |
-| Mobile wallets / prepaid cards via bank partnerships | 14 bank–telecom/technology partnerships, including Wave, Sama Money, Wizall, Kash Kash, Xikka Money, BGFI-Djamo prepaid cards and Coris Money | To verify | [BCEAO e-money page][bceao-emoney] |
-| Instant payments / interoperability (PI-SPI) | BCEAO publishes a PI-SPI participant list; Côte d'Ivoire entries still to review and verify | To verify | [BCEAO PI-SPI participants, 30 September 2026][bceao-pi-spi] |
-| Bank transfers and cards | To research | To verify | No official source checked yet |
+| Mobile money / e-money | 4 authorised e-money institutions in the 29 June 2026 BCEAO list: Djogana Pay (Pe Ya Pay), Moov Money Côte d'Ivoire (Moov Money), MTN Mobile Financial Services Côte d'Ivoire (MTN MoMo), Orange Money Côte d'Ivoire (Orange Money) | To verify | [BCEAO e-money page][bceao-emoney], [BCEAO Côte d'Ivoire list 2026][bceao-ci-list] |
+| Licensed payment institutions | 10 establishments in the 29 June 2026 list: CinetPay Africa, Djamo Côte d'Ivoire, Dunya Digital Payment CI (PayDunya), FeexPay Côte d'Ivoire, Firstcom Global Payments, Julaya Côte d'Ivoire, Paymetrust, Syca, Touchpoint Financial Services, NITA (branch) | To verify | [BCEAO Côte d'Ivoire list 2026][bceao-ci-list] |
+| Mobile-money aggregation / gateway APIs | CinetPay, Hub2, PayDunya, FeexPay, pawaPay, Qosic, Moneroo; Bizao and InTouch to verify | To verify | [CinetPay API][cinetpay], [Hub2][hub2-api], [PayDunya][paydunya], [FeexPay][feexpay], [pawaPay][pawapay-api], [Qosic][qosic], [Moneroo methods][moneroo-methods] |
+| Mobile wallets / prepaid cards via bank–telecom partnerships | BCEAO e-money page (28 February 2026) lists 14 partnerships in Côte d'Ivoire, including Wave, Sama Money, Wizall, Kash Kash, Xikka Money, BGFI-Djamo prepaid cards and Coris Money; full names/dates to verify | To verify | [BCEAO e-money page][bceao-emoney] |
+| Direct operator APIs | Orange Money Web Payment / M Payment is available in Côte d'Ivoire; Wave Business API (checkout, payout, balance, webhooks); MTN MoMo developer portal (Côte d'Ivoire availability to confirm); Moov Money public API to verify | To verify | [Orange Money Web Payment][orange-webpay], [Wave Business API][wave-api], [MTN MoMo API][mtn-momo] |
+| Instant payments / interoperability (PI-SPI) | BCEAO list of 30 September 2026: 38 Côte d'Ivoire participants — 25 banks, 3 SFDs (Baobab, Cofina, Finelle) and 10 non-bank providers: Connekt4, Djamo, Julaya, Moov Money, MTN Money, Orange Money, Paymetrust, Sycapay, Wave Côte d'Ivoire, Touchpoint Financial Services | Regional UEMOA system; to verify | [BCEAO PI-SPI participants][bceao-pi-spi] |
+| Card payments / interbank monetics | GIM-UEMOA (Groupement Interbancaire Monétique de l'UEMOA), created in 2003 by BCEAO and banks; regional card scheme and acceptance network | Regional UEMOA; international cards to verify | [GIM-UEMOA][gim], [BCEAO – monétique interbancaire][bceao-monetique] |
+| Bank transfers | To research | To verify | No official source checked yet |
+
+**Payment notes**
+
+- **CinetPay** documents an API Direct with a sandbox at `api.cinetpay.net`, production at `api.cinetpay.co`, test/live keys, XOF examples and SDKs ([CinetPay API][cinetpay]).
+- **Hub2** documents separate Pay-in and Pay-out APIs, sandbox test MSISDNs and separate sandbox/live accounts ([Hub2 API][hub2-api], [Hub2 sandbox][hub2-sandbox]).
+- **PayDunya** documents test-mode setup and lists Côte d'Ivoire operators including Orange Money CI, Wave CI, MTN CI, Moov CI and Djamo CI ([PayDunya operators][paydunya]).
+- **FeexPay** lists Côte d'Ivoire among covered countries and offers test and live keys ([FeexPay][feexpay]); **Qosic** lists Côte d'Ivoire and a sandbox ([Qosic][qosic]).
+- **pawaPay** lists Côte d'Ivoire with `MTN_MOMO_CIV` and `ORANGE_CIV` in XOF and documents sandbox test numbers ([pawaPay API][pawapay-api], [pawaPay sandbox][pawapay-sandbox]).
+- **Moneroo**'s public methods list exposes Côte d'Ivoire methods for Wave, Orange Money, MTN MoMo, Moov Money and Djamo, with gateways including Hub2, pawaPay, PayDunya, CinetPay and FeexPay ([Moneroo methods][moneroo-methods]); use this only as an aggregator snapshot and confirm each provider's own docs.
+- **Orange Money Web Payment / M Payment** lists Côte d'Ivoire among available countries; merchants subscribe to the offer and submit local business documents before going live ([Orange Money Web Payment][orange-webpay]).
+- **Wave Business API** requires a Wave Business account and covers checkout, payout, balance/reconciliation and webhooks ([Wave Business API][wave-api]).
+- **Bizao** (developer docs) and **InTouch** (API) were unreachable or unconfirmed for Côte d'Ivoire coverage on 2026-12-24; to verify ([Bizao][bizao], [InTouch][intouch]).
+- BCEAO also publishes a list of PI-SPI business APIs approved in November 2026; not yet reviewed ([BCEAO approved API list][bceao-api-business]).
+- A 2026 BCEAO instruction amends the e-money rules to cap stored value at 4 million FCFA and monthly top-ups at 15 million FCFA per client per issuer, subject to exceptions; entry-into-force date to verify ([BCEAO e-money ceilings][bceao-limits]).
 
 ## 4. Compliance
 
-- **Data protection law:** Law No. 2013-450 of 19 June 2013 on personal data protection ([ARTCI law page][artci-law], [English text][artci-law-en]).
-- **Regulator:** ARTCI describes itself as the data protection authority in Côte d'Ivoire under Law No. 2013-450 ([ARTCI missions][artci-missions]). Didit's Côte d'Ivoire page names "CNIL-CI" as the data protection authority; the relationship or name still needs checking against official sources ([Didit][didit-ci]).
-- **Consent requirements:** To be summarised from Law No. 2013-450 and ARTCI guidance ([English text][artci-law-en]).
-- **Data retention rules:** To be summarised from Law No. 2013-450 and ARTCI guidance ([English text][artci-law-en]).
-- **AML/CFT:** Law No. 2016-992 of 14 November 2016; CENTIF-CI is the financial intelligence unit ([CENTIF presentation][centif-presentation], [CENTIF legal framework][centif-legal]).
-- **Payments supervision:** BCEAO authorises e-money institutions in UEMOA; mobile-money KYC requirements still to research ([BCEAO e-money page][bceao-emoney]).
-- **Sources:** [Law No. 2013-450][artci-law] and [English text][artci-law-en]; [ARTCI missions][artci-missions]; [CENTIF presentation][centif-presentation]; [BCEAO e-money page][bceao-emoney].
+This is a sourced overview, not legal advice. Summaries marked "to confirm" still need to be checked against the official texts.
+
+### Law and regulators
+
+- **Data protection law:** Law No. 2013-450 of 19 June 2013 on personal data protection ([ARTCI law page][artci-law], [English text][artci-law-en]); ARTCI's laws page lists it as the data protection law in force ([ARTCI laws][artci-laws]). A civil-society report (LONDA 2025) says the law was revised in December 2024 to align with the Malabo Convention ([LONDA report][paradigm-londa]); no amending text was found on ARTCI's official laws page checked on 2026-12-24. Confirm before relying on that claim.
+- **Data protection authority:** ARTCI. Its official data protection portal says the missions of the data protection authority are carried out by ARTCI under Article 46 of Law No. 2013-450 ([Autorité de protection – Présentation][autorite-presentation], [ARTCI missions][artci-missions], [ARTCI 2023 activity report][artci-report-2023]). Didit's Côte d'Ivoire page names "CNIL-CI"; no official Ivorian source for that name was found, so treat it as a provider error ([Didit Côte d'Ivoire][didit-ci]).
+- **AML/CFT/FP:** Ordonnance n°2023-875 of 23 November 2023 on combating money laundering, terrorism financing and proliferation financing, transposing UEMOA Directive 01/2023/CM/UEMOA ([CENTIF text][centif-ordonnance]); GIABA's follow-up report states that it repeals and replaces Law No. 2016-992 of 14 November 2016 ([GIABA follow-up report][giaba-followup]). Confirm the replacement in the consolidated text. CENTIF-CI is the financial intelligence unit ([CENTIF presentation][centif-presentation], [CENTIF legal framework][centif-legal]).
+- **KYC and payments supervision:** BCEAO authorises e-money institutions in UEMOA and issued three instructions on 18 March 2025:
+  - Instruction n°003-03-2025 on identification, identity verification and know-your-customer obligations for financial institutions; Article 13 allows remote onboarding under conditions ([BCEAO 003-03-2025][bceao-003]).
+  - Instruction n°001-03-2025 on organisation, internal control and compliance with AML/CFT/FP obligations ([BCEAO 001-03-2025][bceao-001]).
+  - Instruction n°002-03-2025 fixing the declaration threshold for physical cross-border transport of cash and bearer instruments ([BCEAO 002-03-2025][bceao-002]).
+- **FATF context:** Côte d'Ivoire was removed from the FATF grey list (jurisdictions under increased monitoring) on 30 October 2026 following an on-site visit ([FATF October 2026 outcomes][fatf-oct-2026], [DGF Côte d'Ivoire][dgf-removal]). This is context, not a substitute for national law.
+
+### Data protection formalities
+
+- **Prior declaration:** processing of personal data is subject to a prior declaration to the data protection authority, which issues a receipt ([Law No. 2013-450][artci-law]).
+- **Prior authorisation:** certain processing needs prior authorisation, including biometric data processing, processing for public-interest historical, statistical or scientific purposes, and transfers to third countries ([Autorité de protection notice][autorite-auth-notice]). A transfer request must be filed before transferring data outside CEDEAO ([Autorité de protection transfer notice][autorite-transfer-notice]).
+- **Consent and transparency:** ARTCI's guidance says companies must obtain individuals' consent before collecting data and explain how it will be used, with purpose limitation ([ARTCI data protection page][artci-protection]). Detailed consent conditions, data-subject rights and retention rules still need extracting from Law No. 2013-450 and the authority's forms.
+- **Data retention and breaches:** not yet summarised from the official texts; see open questions.
+
+### KYC / AML and payment rules
+
+- **Remote identity verification:** BCEAO Instruction n°003-03-2025 allows financial institutions, under their responsibility, to identify and verify clients remotely using reliable electronic identification schemes and means, subject to the requirements of Articles 5 to 11 and internal-control rules in Article 14 ([BCEAO 003-03-2025][bceao-003]).
+- **KYC levels and documents:** the detailed customer due-diligence levels, accepted identity documents and remote-onboarding conditions under Instruction n°003-03-2025 still need to be summarised from the full text.
+- **AML/CFT obligations:** customer due diligence, beneficial ownership, record keeping and suspicious-transaction reporting rules under Ordonnance n°2023-875 and CENTIF guidance still need to be summarised ([CENTIF text][centif-ordonnance], [CENTIF legal framework][centif-legal]).
+- **E-money:** BCEAO sets the conditions for e-money issuers; the 2026 ceilings instruction caps stored value at 4 million FCFA and monthly top-ups at 15 million FCFA per client per issuer, subject to exceptions ([BCEAO e-money ceilings][bceao-limits]). Mobile-money KYC tiers and effective date to verify.
+- **Card and instant-payment rails:** BCEAO and GIM-UEMOA supervise regional monetics; specific rules for third-party providers using GIM-UEMOA or PI-SPI are still to research ([BCEAO – monétique interbancaire][bceao-monetique], [BCEAO PI-SPI participants][bceao-pi-spi]).
 
 ## 5. Open questions
 
-- What are the official ONECI rules for NNI/CNI format, length, character set and checksum, and the difference between CNIs issued before and after late 2020?
-- Do NNI and resident-card numbers share the same structure? Smile ID documents the same formats for both.
-- What are the official formats and checksums for passports, driving licences and CEI voter numbers? The CEI site was unreachable when checked.
-- Which providers offer live government-record checks rather than document checks only, and can a solo developer get sandbox access?
-- Is the data protection authority ARTCI, "CNIL-CI", or both under different names? Sources disagree.
-- What are the ARTCI registration or prior-formality steps, consent rules, retention limits and cross-border transfer rules?
-- What are the mobile-money KYC tiers and identification requirements under BCEAO rules?
-- Which banks and providers are on the BCEAO PI-SPI list for Côte d'Ivoire, and what are the card and bank-transfer rails?
-- Which local verification providers cover Côte d'Ivoire, and where are their official docs?
+- What are the official ONECI rules for NNI format (character set, whether always numeric, check digit) and for old-format CNI numbers? ONECI and CEI examples are illustrative and do not settle a checksum.
+- What are the official formats and checksums for passports, driving licences and CEI voter numbers? Direct page checks for CEI failed earlier; re-verify its current documents.
+- Which ONECI residence products (CEDEAO resident card, provisional/temporary residence titles, residence certificate) and supporting documents (attestation d'identité) are accepted for KYC, and by which issuers?
+- Which providers have live government-record checks (ONECI Connect/RNPP access, Smile ID Enhanced, Prembly, Youverify, Trinsic) rather than document-only checks, and can a solo developer get sandbox access?
+- Does CheckID publish working API docs for Côte d'Ivoire? Do Bizao, InTouch and global document-only vendors (Sumsub, Veriff, Onfido/Entrust, Regula) cover Côte d'Ivoire, and with what evidence?
+- Is Law No. 2013-450 still the only data protection text in force, or was a December 2024 revision adopted? What are the current ARTCI declaration/authorisation/transfer forms and fees?
+- What are the detailed consent, retention, breach-notification and data-subject-rights rules under Law No. 2013-450 and ARTCI guidance?
+- What customer due-diligence levels, accepted ID documents and remote-onboarding conditions follow from BCEAO Instruction n°003-03-2025?
+- What are the AML/CFT reporting thresholds and obligations under Ordonnance n°2023-875 and CENTIF guidance?
+- What are the mobile-money KYC tiers and the effective date of the 2026 e-money ceilings instruction?
+- Which banks, fintechs and APIs are on the current PI-SPI and approved business-API lists for Côte d'Ivoire, and what are the card (GIM-UEMOA) and bank-transfer rails?
+- What is the full, dated list of bank–telecom/technology partnerships, and which cross-border payment or remittance rails are available to Ivorian users?
 
 [oneci]: https://www.oneci.ci/
 [oneci-nni]: https://www.oneci.ci/actualites/1666023661
+[oneci-nni-2023]: https://oneci.ci/actualites/1677572836
+[oneci-connect]: https://synelia.tech/fr/plateformes/oneci-connect
 [smile-ci]: https://smile.id/countries/cote-divoire
 [smile-ci-id]: https://docs.usesmileid.com/id-coverage/verify-with-id-number/cote-divoire
 [smile-africa-docs]: https://docs.usesmileid.com/id-coverage/verify-with-document/africa
 [cei]: https://cei.ci/
+[cei-guide]: https://cei.ci/wp-content/uploads/2023/07/Guide_Remplissage_Des_Formulaires.pdf
+[cei-2025]: https://cei.ci/communique-relatif-a-la-distribution-des-cartes-delecteur-sur-lensemble-du-territoire-national-et-a-letranger
 [passport-docs]: https://passeportsofficiels.diplomatie.gouv.ci/documents/Liste%20des%20PJ%20%C3%A0%20fournir.pdf
 [dgttc]: https://www.dgttc.ci/
 [service-public-permis]: https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/3/70/24
+[dgcmu]: https://dg-cmu.ci/beneficier-de-la-cmu
 [didit-ci]: https://didit.me/solutions/countries/ivory-coast
+[verita]: https://veritakyc.com/en/countries/cote-divoire
+[checkid]: https://checkid.africa/docs
+[dojah-coverage]: https://docs.dojah.io/get-started/country-coverage
 [youverify-gov-id]: https://doc.youverify.co/fr/guides/onboard-by-government-id
 [prembly-kyc]: https://docs.prembly.com/guides/products/verification/kyc
 [trinsic-ci]: https://www.trinsic.id/coverage/cote-divoire-nid-lookup-2
+[trinsic-docs]: https://docs.trinsic.id/docs/cote-divoire-nid-lookup-2
 [bceao-emoney]: https://www.bceao.int/fr/content/etablissements-de-monnaie-electronique
 [bceao-ci-list]: https://downloads.bceao.int/sites/default/files/inline-files/3%20-%20Liste%20C%C3%B4te%20d_Ivoire_2026.pdf
 [bceao-pi-spi]: https://downloads.bceao.int/sites/default/files/inline-files/Liste%20des%20participants_PI-SPI_30_sept_2026_0.pdf
+[bceao-api-business]: https://downloads.bceao.int/sites/default/files/2026-11/liste_des_api-business_pi-spi_homologuees_Nov%202026-11-09.pdf
+[bceao-limits]: https://www.bceao.int/sites/default/files/2026-10/Instruction_plafonds_EME.pdf
+[gim]: https://www.gim-uemoa.org
+[bceao-monetique]: https://www.bceao.int/fr/content/monetique-interbancaire-regionale
+[cinetpay]: https://cinetpay.com/products/api-direct
+[hub2-api]: https://docs.hub2.io/integration/fr/getting_started/api_operation
+[hub2-sandbox]: https://docs.hub2.io/integration/fr/payments/payments_sandbox_msisdn
+[paydunya]: https://developers.paydunya.com/doc/FR/introduction
+[feexpay]: https://feexpay.me/en
+[pawapay-api]: https://docs.pawapay.io/using_the_api.md
+[pawapay-sandbox]: https://docs.pawapay.io/v2/docs/test_numbers
+[qosic]: https://qosic.com/pricing
+[moneroo-methods]: https://api.moneroo.io/utils/payment/methods
+[bizao]: https://dev.bizao.com
+[intouch]: https://www.intouchgroup.net/en/solutions/api-intouch
+[orange-webpay]: https://developer.orange.com/apis/om-webpay
+[wave-api]: https://docs.wave.com/business
+[mtn-momo]: https://momodeveloper.mtn.com/api-documentation
 [artci-law]: https://artci.ci/loi-n-2013-450-du-19-juin-2013-relative-a-la-protection-des-donnees-a-caractere-personnel/
 [artci-law-en]: https://artci.ci/en/law-no-2013-450-of-19-june-2013-relating-to-the-protection-of-personal-data
+[artci-laws]: https://artci.ci/textes-juridiques/lois
+[artci-protection]: https://artci.ci/protection-des-donnees/
 [artci-missions]: https://artci.ci/missions
+[artci-report-2023]: https://artci.ci/wp-content/uploads/2024/07/rapport_activites_artci_2023.pdf
+[autorite-presentation]: https://www.autoritedeprotection.ci/presentation/
+[autorite-auth-notice]: https://www.autoritedeprotection.ci/docs/Notice%20explicative%20Comment%20formuler%20une%20demande%20autorisation%20V.1.2.pdf
+[autorite-transfer-notice]: https://www.autoritedeprotection.ci/docs/Notice%20explicative%20Comment%20remplir%20la%20demande%20de%20transfert%20de%20donnees%20V.1.2.pdf
+[paradigm-londa]: https://paradigmhq.org/wp-content/uploads/2026/06/Cote-D_Ivoire-LONDA-2025-REPORT-FR.pdf
 [centif-presentation]: https://centif.ci/presentation
 [centif-legal]: https://centif.ci/cadre-juridique/legislation-et-reglementation
+[centif-ordonnance]: https://www.centif.ci/wp-content/uploads/2025/03/ORDONNANCE-N2023-875-DU-23-NOVEMBRE-2023-RELATIVE-A-LA-LUTTE-CONTRE-LES-BLANCHIMENTS-DE-CAPIT.pdf
+[giaba-followup]: https://www.fatf-gafi.org/content/dam/fatf-gafi/translations/FSRB-FUR/GIABA-French-Cote-d-Ivoire-1st-FUR.pdf.coredownload.inline.pdf
+[bceao-003]: https://www.bceao.int/fr/reglementations/instruction-ndeg003-03-2025-du-18-mars-2025-relative-lidentification-la
+[bceao-001]: https://www.bceao.int/sites/default/files/2025-04/Instruction%20n%C2%B0001-03-2025%20du%2018%20mars%2025%20portant%20modalit%C3%A9s%20de%20mise%20en%20oeuvre%20par%20les%20IF%20de%20leurs%20obligations%20en%20mati%C3%A8re%20de%20lutte%20contre%20le%20blanchiment%20de%20capitaux.pdf
+[bceao-002]: https://www.bceao.int/sites/default/files/2025-04/Instruction%20n%C2%B0002-03-2025%20du%2018%20mars%202025%20fixant%20le%20seuil%20pour%20la%20d%C3%A9claration%20des%20transports%20physiques%20intracommunautaires%20d%27esp%C3%A8ces%20et%20instruments%20n%C3%A9gociables.pdf
+[fatf-oct-2026]: http://www.fatf-gafi.org/en/publications/Fatfgeneral/outcomes-fatf-plenary-october-2026.html
+[dgf-removal]: https://dgf.gouv.ci/fr/publications/communiques/retrait-de-la-cote-divoire-de-la-liste-grise-du-gafi
