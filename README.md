@@ -23,6 +23,10 @@ okavango is an open-source toolkit for **KYC / identity verification** across Af
 | 🇺🇬 Uganda | `ug` | ID formats, verification providers, compliance | [`countries/ug`](countries/ug) |
 | 🇬🇭 Ghana | `gh` | ID formats, verification providers, compliance | [`countries/gh`](countries/gh) |
 
+**Country status legend:** 🔴 not started · 🟡 researching · 🟢 spec done · 🔵 implementing · ✅ validators + adapters shipped.
+
+Current milestones are marked on each country page. See the [official status definitions and Spec done acceptance criteria](MAINTAINERS.md#country-status-and-specification-completion) for what each milestone means and how it is reviewed.
+
 Want your country added? [Open a "New country" issue](../../issues/new/choose) or start a [Discussion](../../discussions). See [how to propose new countries](https://github.com/okavang0/Okavango/discussions/71). Check for an existing request first. Maintainers coordinate the request and follow the [new-country decision process](MAINTAINERS.md#new-country-requests) before adding it to the roadmap.
 
 ## What we're building
