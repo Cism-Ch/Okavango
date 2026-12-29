@@ -35,6 +35,8 @@ Bold the current status. Before proposing a status change, use the [country stat
 
 ## 5. Open questions
 
-<!-- For each unresolved gap: describe the uncertainty, link its tracking issue, classify its impact on Spec done, and note any implementation work it blocks. See the maintainer policy above. -->
+<!-- Include every unresolved gap, including those in providers.md. Use Blocking or Non-blocking in Spec impact. If there are no known gaps after review, use the explicit row: | None identified | None | None | None |. See the maintainer policy above. -->
 
--
+| Gap | Spec impact | Tracking issue | Implementation impact |
+| --- | --- | --- | --- |
+| | | | |
