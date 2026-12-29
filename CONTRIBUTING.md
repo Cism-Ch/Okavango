@@ -98,7 +98,11 @@ The `automation/changelog` branch is reserved for generated changes: do not edit
 
 ## Country contributions: the evidence rule
 
-Anything stating a fact about a country (an ID format, a regulator rule, a provider's API) **must link a source**, ideally the official issuer, regulator or provider documentation. Unsourced claims won't be merged. If sources disagree, say so in the PR.
+Anything stating a fact about a country (an ID format, a regulator rule, a provider's API) **must link a source**, ideally the official issuer, regulator or provider documentation. Unsourced claims won't be merged as facts. If evidence is missing or sources disagree, record the uncertainty explicitly as an open question rather than presenting it as a verified rule.
+
+## Country status changes
+
+Before proposing a milestone change, follow the [country status and Spec done policy](MAINTAINERS.md#country-status-and-specification-completion). Open a focused PR with the applicable checklist and evidence in its description, link existing tracking issues, and request review from the relevant country lead or responsible maintainer. Use the normal review and merge process; a merged research PR alone does not change a country's status.
 
 ## Country provider research
 
