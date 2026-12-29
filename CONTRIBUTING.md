@@ -104,6 +104,47 @@ Anything stating a fact about a country (an ID format, a regulator rule, a provi
 
 Before proposing a milestone change, follow the [country status and Spec done policy](MAINTAINERS.md#country-status-and-specification-completion). Open a focused PR with the applicable checklist and evidence in its description, link existing tracking issues, and request review from the relevant country lead or responsible maintainer. Use the normal review and merge process; a merged research PR alone does not change a country's status.
 
+### Automated Spec readiness check
+
+Every pull request receives a **Spec readiness** job and a country-by-country
+report in its Actions summary. During research, missing structural requirements
+are advisory: incremental research PRs are welcome. Changing a country already
+at Spec done or beyond, or promoting it to those milestones, requires the
+structural checks to pass. The job checks the proposed merge result, not whether
+all outstanding issues are closed.
+
+For a promotion from not started or researching, add one evidence checklist
+per promoted country in the PR description. Replace `xx` with the country code,
+replace each example with concrete evidence or links, and check each item only
+after assessing the corresponding criterion in
+[MAINTAINERS.md](MAINTAINERS.md#spec-done-acceptance-criteria).
+
+```markdown
+## Spec done: xx
+
+- [x] ID types: link to reviewed section and sources
+- [x] Verification providers: link to reviewed baseline
+- [x] Payment rails: link to reviewed section
+- [x] Compliance: link to reviewed section
+- [x] Open questions: link to gap register and tracking issues
+- [x] Evidence and completeness: explain source review and limitations
+- [x] Engineering handoff: describe supported scope and deferred work
+```
+
+Use the gap register in [the country template](countries/_TEMPLATE.md) in
+section 5, linking each remaining gap (including those in provider research)
+to its issue. A blocking gap must be resolved before promotion. If no gaps
+were identified, use the explicit no-gaps row described in the template.
+
+Run the advisory report locally with
+`python3 .github/scripts/spec_readiness.py` on committed changes.
+The job checks structure, source-link presence, gap tracking and the PR
+evidence checklist. It cannot judge source credibility, factual/legal accuracy,
+coverage sufficiency, issue validity, engineering safety or reviewer approval.
+Normal independent approval is still required; the reviewer checks all eight
+policy criteria and records the decision in the PR. The job never approves,
+merges or changes country status.
+
 ## Country provider research
 
 Update `countries/<code>/providers.md` for the affected country instead of adding provider tables to `docs/providers.md`. The [provider index](docs/providers.md) links to the country files; update it only when adding an approved country or when its baseline status changes.
