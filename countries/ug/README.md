@@ -1,11 +1,11 @@
 # Uganda (`ug`)
 
-> **Status:** 🔴 not started · 🟡 **researching** · 🟢 spec done · ✅ validators + adapters shipped
+> **Status:** 🔴 not started · 🟡 researching · 🟢 **spec done** · 🔵 implementing · ✅ validators + adapters shipped
 > **Lead:** @coleRodneyMigisha
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
 
-Sources were checked on 2026-12-22. A ‡ marks a claim we read only in a search engine's summary of the page, because the page itself would not load or was not opened. Check those before you build on them.
+Sources were first checked on 2026-12-22, and some of them again on 2026-12-29. A ‡ marks a claim we read only in a search engine's summary of the page, because the page itself would not load or was not opened. Check those before you build on them.
 
 ## 1. ID types
 
@@ -14,7 +14,7 @@ Sources were checked on 2026-12-22. A ‡ marks a claim we read only in a search
 | National Identification Number (NIN), citizens | National Identification and Registration Authority (NIRA) | NIRA decides the form; the law does not set it. 14 letters and digits (`^[A-Z0-9]{14}$`, any case) in a provider's rule and [contributor reports](#shapes-reported-by-contributors). No official source for the length | Not found | [Act section 68][ropa], [regulation 18(2)][ropa-regs], [Smile ID][smile-ug] |
 | National ID card (card number, separate from the NIN) | NIRA | 9 digits ‡, though one [contributor report](#shapes-reported-by-contributors) differs. No official source for the length. Card valid for ten years | Not found | [Regulations 18 and 19, and forms][ropa-regs], [Trinsic][trinsic] |
 | Alien identification number and card | NIRA | NIRA decides the form. Length not found | Not found | [Act sections 72 and 73][ropa], [regulation 18(2)][ropa-regs] |
-| Refugee identification document (carries an identity number) | Commissioner for Refugees | Not found in the regulations. 12 digits, the first three for location ‡ (2018 report) | Not found | [Refugees Regulations, 2010, regulation 42][ref-regs], [World Bank ID4D][id4d] |
+| Refugee identification document (carries an identity number) | Commissioner for Refugees | Not found in the regulations. 12 digits, the first three for location (2018 report) | Not found | [Refugees Regulations, 2010, regulation 42][ref-regs], [World Bank ID4D][id4d] |
 | Passport (each has a serial number) | Passport Control Officer, for the citizenship and immigration board | No official source. See [contributor reports](#shapes-reported-by-contributors) | Not found | [Citizenship and Immigration Control Act, section 40][ucic], [Passport Regulations, 2004, regulation 10][pass-regs] |
 | Driving licence (formerly "driving permit") | Ministry of Works and Transport | No official source. See [contributor reports](#shapes-reported-by-contributors) | Not found | [2023 amendment regulations][licence-regs] |
 | Tax Identification Number (TIN) | Uganda Revenue Authority (URA) | 10 digits | Not found | [URA][tin] |
@@ -79,7 +79,7 @@ Prembly also lists a Ugandan national ID check, but not which kind.
 | REPSS: settlement among COMESA countries | COMESA | Yes | [UNCDF assessment][uncdf] |
 | PAPSS: payments in African currencies. KCB Bank Uganda added it on 16 December 2026 | PAPSS, through member banks | Yes | [Ecofin][papss] |
 
-**Cheque limit is falling.** From 1 January 2027 the largest interbank shilling cheque drops from UGX 10 million to UGX 5 million ([report][switch], [Bank of Uganda questions and answers][cheque] ‡).
+**Cheque limit is falling.** From 1 January 2027 the largest interbank shilling cheque drops from UGX 10 million to UGX 5 million ([report][switch], [Bank of Uganda questions and answers][cheque]).
 
 **No national switch yet.** The Bank of Uganda's planned National Payment Switch, meant to connect banks and mobile money, is long delayed ([CEO East Africa][switch]). Do not assume bank-to-wallet transfers interoperate.
 
@@ -92,7 +92,7 @@ This is a sourced overview, not legal advice. Numbers are from the [Data Protect
 ### Law and regulators
 
 - **Data protection law:** Data Protection and Privacy Act, 2019, and the [2021 regulations][dpr] (S.I. No. 21 of 2021).
-- **Data protection regulator:** the Personal Data Protection Office, under the National Information Technology Authority ‡ ([overview][dlapiper]).
+- **Data protection regulator:** the Personal Data Protection Office, under the National Information Technology Authority (sections 2 and 4).
 - **Anti-money laundering:** the Financial Intelligence Authority ([AMLA][aml-2017]).
 - **Payments:** the Bank of Uganda licenses payment service providers ([oversight framework][bou-frame]).
 - **Registration:** anyone collecting or processing personal data goes on the data protection register (section 29). A registration lasts twelve months; apply to renew at least three months before it ends (regulations 20 and 23).
@@ -133,18 +133,19 @@ Notify the Office immediately, using Form 7 (section 23, regulation 33). The Off
 
 ## 5. Open questions
 
-- What are the official length and characters of the NIN, alien identification number and card number? Does any have a check digit?
-- Did the card number change on cards issued from 2025? Do older and newer passports differ in length?
-- What are the formats of passport, driving licence, refugee ID and voter numbers?
-- Who issues driving licences day to day, and is there an official page for the licence number?
-- Can a refugee ID be checked against the issuer's records? We found [document checks only](providers.md#refugee-ids).
-- What are the current NIRA prices and onboarding terms for a private company, and is a fingerprint or iris now [required](providers.md#nira-access-changed-in-2026)?
-- Does sending data abroad need adequacy and consent, or either one? Regulation 30 and the registration undertaking differ.
-- Section numbers here follow the Acts as passed. Do the 2023 revised editions renumber them?
-- Has the Data Protection and Privacy Act been amended since 2019? The Anti-Money Laundering Act was also amended [in 2022][aml-2022], in sections this page does not use.
-- What retention rules apply to payment providers and telecoms?
-- Which Ugandan banks and wallets can send and receive through PAPSS?
-- What are the mobile money transaction limits?
+None of these gaps stops the rest of the page from being used. Each one names the work that has to wait for it.
+
+| Gap | Spec impact | Tracking issue | Implementation impact |
+|---|---|---|---|
+| Official length and characters of the NIN, alien identification number and card number, any check digit, and whether the card number changed on cards issued from 2025 | Non-blocking | [#119](https://github.com/okavang0/Okavango/issues/119) | No validator may reject a number on format alone. The [`CM`/`CF` pattern](#1-id-types) may only warn |
+| Official formats of passport, driving licence, refugee ID and voter numbers, and who issues driving licences day to day | Non-blocking | [#120](https://github.com/okavang0/Okavango/issues/120) | No format validators for these four IDs |
+| Whether NIRA now needs a [fingerprint or iris](providers.md#nira-access-changed-in-2026) with a NIN, and its current prices and terms for a private company | Non-blocking | [#121](https://github.com/okavang0/Okavango/issues/121) | Live NIN registry adapters wait. Document checks and sandbox work can go on |
+| Whether a refugee ID can be checked against the issuer's records. We found [document checks only](providers.md#refugee-ids) | Non-blocking | [#122](https://github.com/okavang0/Okavango/issues/122) | No registry check for refugee IDs. Results must say that no record was checked |
+| Whether sending data abroad needs adequacy and consent or either one, whether the Act changed after 2019 or was renumbered in the 2023 revised editions, and retention rules for payments and telecoms | Non-blocking | [#123](https://github.com/okavang0/Okavango/issues/123) | Meet both conditions before sending data abroad. No fixed retention period for payments or telecoms |
+| Which Ugandan banks and wallets can use PAPSS, and the mobile money limits | Non-blocking | [#124](https://github.com/okavang0/Okavango/issues/124) | None in the first release. Payment rails are research only |
+| Sandbox access and coverage for Smile ID, MTN, pawaPay, Airtel and Prembly | Non-blocking | [#125](https://github.com/okavang0/Okavango/issues/125), [#95](https://github.com/okavang0/Okavango/issues/95) | Choose another provider for sandbox tests until these are answered |
+
+The Anti-Money Laundering Act was also amended [in 2022][aml-2022], in sections this page does not use.
 
 [smile-ug]: https://docs.usesmileid.com/id-coverage/verify-with-id-number/uganda
 [trinsic]: https://docs.trinsic.id/docs/uganda-nid-match-2
@@ -174,4 +175,3 @@ Notify the Office immediately, using Form 7 (section 23, regulation 33). The Off
 [dpr]: https://pmlawhub.com/wp-content/uploads/2025/12/Data-Protection-and-Privacy-Regulations-SI-No-21-of-2021-Uganda-1.pdf
 [aml-regs-2023]: https://ugandabankers.org/wp-content/uploads/2024/01/Anti-Money-Laundering-Amendment-Regulations-2023.pdf
 [aml-2022]: https://bills.parliament.ug/attachments/Anti-Money%20Laundering%20(Amendment)%20Act,%202022.pdf
-[dlapiper]: https://www.dlapiperdataprotection.com/guide.pdf?c=UG
