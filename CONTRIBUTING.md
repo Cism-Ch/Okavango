@@ -142,8 +142,17 @@ The job checks structure, source-link presence, gap tracking and the PR
 evidence checklist. It cannot judge source credibility, factual/legal accuracy,
 coverage sufficiency, issue validity, engineering safety or reviewer approval.
 Normal independent approval is still required; the reviewer checks all eight
-policy criteria and records the decision in the PR. The job never approves,
-merges or changes country status.
+policy criteria and records the decision in the PR. The check never approves, merges or changes country status.
+
+After each completed readiness workflow run, a separate notification workflow
+posts one comment per run attempt on the current PR, mentioning the country
+leads listed in [MAINTAINERS.md](MAINTAINERS.md). A researching country with
+all structural checks passing is flagged for a human assessment and a
+separate status-change PR. Stale, closed or ambiguous PRs are not notified.
+The notification workflow uses only trusted default-branch code and Git
+objects; it never executes PR code or downloads PR artifacts. It requires
+permission to comment on PRs, not to create or approve them. The workflow
+becomes active after this change is merged into the default branch.
 
 ## Country provider research
 
