@@ -1,0 +1,25 @@
+name: Country spec readiness
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  spec-readiness:
+    name: Spec readiness
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run readiness lint tests
+        run: python3 -m unittest discover -s .github/scripts -p test_spec_readiness.py
+      - name: Report and enforce specification readiness
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 .github/scripts/spec_readiness.py --base "$BASE_SHA" --event "$GITHUB_EVENT_PATH"
