@@ -167,16 +167,17 @@ def attestation(body, code):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", help="PR base commit for enforcing changed specs")
+    parser.add_argument("--head", default="HEAD", help="Commit to inspect without checking it out")
     parser.add_argument("--event", type=Path, help="GitHub pull_request event JSON")
     args = parser.parse_args()
     body = ""
     if args.event:
         body = json.loads(args.event.read_text()).get("pull_request", {}).get("body") or ""
-    paths = git("ls-tree", "-r", "--name-only", "HEAD").splitlines()
+    paths = git("ls-tree", "-r", "--name-only", args.head).splitlines()
     codes = {m[1] for path in paths if (m := COUNTRY.fullmatch(path))}
     changed = set()
     if args.base:
-        for path in git("diff", "--name-only", "--no-renames", args.base, "HEAD", "--", "countries").splitlines():
+        for path in git("diff", "--name-only", "--no-renames", args.base, args.head, "--", "countries").splitlines():
             match = re.match(r"countries/([a-z]{2})/(?:README|providers)\.md$", path)
             if match:
                 changed.add(match[1])
@@ -188,10 +189,10 @@ def main():
     errors = []
     for code in sorted(codes):
         path = f"countries/{code}/README.md"
-        doc = read_at("HEAD", path)
+        doc = read_at(args.head, path)
         current = status(doc)
         prior = status(read_at(args.base, path)) if args.base else None
-        providers = read_at("HEAD", f"countries/{code}/providers.md")
+        providers = read_at(args.head, f"countries/{code}/providers.md")
         results = assess(doc, providers)
         missing = [name for name, ok in results.items() if not ok]
         enforce = bool(args.base and code in changed and current in MATURE)
