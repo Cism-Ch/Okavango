@@ -156,8 +156,8 @@ becomes active after this change is merged into the default branch.
 
 ### Automatic country tracker synchronization
 
-The [six-country tracker (#24)](https://github.com/okavang0/Okavango/issues/24)
-is synchronized from the selected status in each of the six country READMEs
+The [seven-country tracker (#24)](https://github.com/okavang0/Okavango/issues/24)
+is synchronized from the selected status in each of the seven country READMEs
 on `main` after pushes, daily, or via the **Sync country status tracker**
 workflow. Its country checkboxes are checked at Spec done or later; regressions
 uncheck them. This is a separate write-enabled job, never triggered by unmerged

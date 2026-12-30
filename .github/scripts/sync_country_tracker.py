@@ -10,12 +10,12 @@ from spec_readiness import EARLY, MATURE, status
 
 REPOSITORY = "okavang0/Okavango"
 TRACKER = 24
-TITLE = "[Coordination]: Six-country research tracker (ID types & compliance)"
+TITLE = "[Coordination]: Seven-country research tracker (ID types & compliance)"
 START = "<!-- country-spec-status:start -->"
 END = "<!-- country-spec-status:end -->"
 HEADING = "## Country checklist"
-# The tracker covers the original six countries; adding a seventh is a separate
-# governance decision. Existing research issues remain linked, not auto-closed.
+# The tracker covers the seven approved countries. Future additions require
+# governance approval. Existing research issues remain linked, not auto-closed.
 COUNTRIES = (
     ("ng", "🇳🇬 Nigeria", "#5, #27"),
     ("ke", "🇰🇪 Kenya", "#8, #10"),
@@ -23,6 +23,7 @@ COUNTRIES = (
     ("bw", "🇧🇼 Botswana", "#9, #11"),
     ("ug", "🇺🇬 Uganda", "#30, #31"),
     ("gh", "🇬🇭 Ghana", "#39, #33"),
+    ("ci", "🇨🇮 Côte d'Ivoire", "#72, #127, #13"),
 )
 ICONS = {"not started": "🔴", "researching": "🟡", "spec done": "🟢",
          "implementing": "🔵", "validators + adapters shipped": "✅"}
@@ -32,8 +33,9 @@ LEGACY = """- [x] 🇳🇬 **Nigeria** — ID types (#5), compliance (#27).
 - [ ] 🇧🇼 **Botswana** — complete ID types (#9) and compliance (#11).
 - [ ] 🇺🇬 **Uganda** — ID types (#30) remain open; compliance (#31) is closed.
 - [x] 🇬🇭 **Ghana** — ID types (#39), compliance (#33).
+- [ ] 🇨🇮 **Côte d'Ivoire** — country and provider baseline merged (#127); onboarding (#72); Spec done assessment pending.
 
-Checked boxes indicate the original ID-types and compliance issues are closed, not that every open question is resolved. Coordinate provider research with #13 rather than repeating it: Botswana #74, Ghana #77, Uganda #76. Côte d'Ivoire is proposed in #72 and is not part of the six-country tracker until formally approved."""
+Checked boxes indicate the original ID-types and compliance issues are closed for the original six countries, not that every open question is resolved. Côte d'Ivoire was onboarded in #127 following approval Discussion #103 and remains researching pending its milestone assessment. Coordinate provider research with #13 rather than repeating it: Botswana #74, Ghana #77, Uganda #76, Côte d'Ivoire #127."""
 
 
 def read_statuses(root):
@@ -67,8 +69,7 @@ def render(statuses):
     lines += [
         "",
         "Coordinate provider research with #13 rather than repeating it:",
-        "Botswana #74, Ghana #77, Uganda #76. Côte d'Ivoire #72 remains",
-        "outside this six-country tracker until formally approved and added.",
+        "Botswana #74, Ghana #77, Uganda #76, Côte d'Ivoire #127.",
         END,
     ]
     return "\n".join(lines)
