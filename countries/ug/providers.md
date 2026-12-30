@@ -1,6 +1,6 @@
 # Uganda (`ug`)
 
-Uganda slice of the providers research ([#76](https://github.com/okavang0/Okavango/issues/76), part of #13). Sources were checked on 2026-12-24. Tables are in alphabetical order. A listing is not a recommendation.
+Uganda slice of the providers research ([#76](https://github.com/okavang0/Okavango/issues/76), part of #13). Sources were checked on 2026-12-24, and some again on 2026-12-30. Tables are in alphabetical order. A listing is not a recommendation.
 
 A ‡ marks a claim we read only in a search engine's summary or in news coverage, because the primary page would not load or was not found. Check those before you build on them.
 
@@ -20,19 +20,19 @@ A ‡ marks a claim we read only in a search engine's summary or in news coverag
 | Dojah | **Registry:** NIN (`GET /api/v1/ug/kyc/nin`, also needs the mother's maiden name), voter (by voter number, application ID or NIN, plus names), telco subscriber name | Yes, but **no Ugandan test values are published** | **Yes, by the documented steps.** Every new account starts in sandbox. Sign-up asks for company details and a work email | Approved compliance form: company registration number, certificate of incorporation, website, director's ID, signed agreement. Then a funded wallet | [Coverage][dojah-cov], [NIN][dojah-nin], [voter][dojah-voter], [telco][dojah-telco], [sandbox][dojah-sandbox], [account][dojah-account], [compliance][dojah-comp] |
 | Laboremus (Streamline), Kampala | **Registry:** national ID, through NIRA. The result is fetched later with a request ID. Also document, face, TIN and phone checks | Not found | **No sandbox to test in.** Streamline Flex, a web app, opens with an email and password, but it runs real paid checks on real people | Flex: pay per check. The API: through sales | [ID API][lab-niv], [KYC][lab-kyc], [Flex][lab-flex] |
 | NIRA (the register itself) | **Registry:** the source the others depend on. See [below](#nira-access-changed-in-2026) | A test environment, for institutions that connect | **No** | A signed agreement and onboarding | [Presentation, 2023][nira-pres] |
-| Prembly | National ID and phone number. The pages checked do not say whether this is a registry check | Yes. Checks return sample data until you are verified | **Yes, by the documented steps,** but sign-up needs a company email (see the [Kenya section](../ke/providers.md)) | Business registration number and certificate of incorporation, reviewed by hand | [KYC guide][prembly-kyc], [account][prembly-account] |
+| Prembly | National ID and phone number. The pages checked do not say whether this is a registry check | Yes. Each endpoint returns the same sample record whatever you send, and "organisation verification" is not needed ([sandbox][prembly-sandbox]) | **Yes, by the documented steps,** but sign-up needs a company email (see the [Kenya section](../ke/providers.md)) | Business registration number and certificate of incorporation, reviewed by hand | [KYC guide][prembly-kyc], [account][prembly-account] |
 | Smile ID | **Registry:** NIN (`NATIONAL_ID_NO_PHOTO`, 14 letters and digits). Basic KYC matches only the date of birth and card number. Enhanced KYC returns names and date of birth, no photo. **Phone number:** the older docs match it with the person's names. It is in the published ID list but not on the Uganda page. **Document:** national ID, passport, driving licence, voter ID, travel documents and "resident ID", which it says **includes refugee IDs** | Yes, separate from production, with its own keys. Accepts Smile ID's test identities only: the name and email decide the result, and the ID number only has to match the format | **Not confirmed: the docs conflict (checked 24 Dec 2026).** Company KYC is asked for only for production, and the current setup guide says to create an account in the portal. The older sign-up guide starts with a call to Smile ID, then one form for both the account and company KYC. Neither says whether a person without a company qualifies. **In practice, "Sign Up" on the [portal](https://portal.usesmileid.com) leads to a business form.** A contributor opened that [onboarding form](https://usesmileid-service-order-portal.zite.so/) on 25 Dec 2026: new customers are offered only a business route, whose steps end in an agreement and KYC. The sales form it can lead to, depending on monthly volume, requires a business email and company name. No route for individuals was offered. The form was not submitted, so whether Smile ID would accept one who asks is unknown. The portal also has a [separate sign-up page](https://portal.usesmileid.com/signup), not linked from its login page, that asks for a name, email, phone and organisation name but no company documents. Nobody has tested whether it still works | Company KYC, then a funded wallet. The older docs list an incorporation document or, "if you are not yet incorporated", a record of tax-paying status and domicile, plus a director's ID | [Uganda ID][smile-ug], [full ID list][smile-list], [phone][smile-phone], [Uganda documents][smile-country], [sandbox][smile-sandbox], [test IDs][smile-test], [setup][smile-setup], [older sign-up][smile-signup], [older KYC list][smile-kyc] |
 | Trinsic | **Registry:** NIN, card number and date of birth, matched with the government record | Yes, with published test data | **Not confirmed** | Contact Trinsic to register before live use | [Uganda NID][trinsic] |
 | Youverify | **Document:** driving licence and ID card. Uganda has no country-specific registry endpoint. "Global ID Validation" covers other countries, but Uganda is not confirmed | Yes | **Yes, by the documented steps** (see the [Kenya section](../ke/providers.md)) | Business documents | [Coverage][youverify] |
 
 ### NIRA access changed in 2026
 
-The [2023 presentation][nira-pres] describes the route: write to the Executive Director, hold technical talks, sign a memorandum of understanding that sets access levels, use the test environment, then move to production over a VPN. NIRA bills each record, except to government. It offers a yes or no check and, with the person's consent, one that returns their details. Recent news reports describe a new system on top of it. **We did not find NIRA's own guidelines, so all of this is ‡:**
+The [2023 presentation][nira-pres] describes the route: write to the Executive Director, hold technical talks, sign a memorandum of understanding that sets access levels, use the test environment, then move to production over a VPN. NIRA bills each record, except to government. It offers a yes or no check and, with the person's consent, one that returns their details. Recent news reports describe a new system on top of it. **We did not find NIRA's own guidelines.** What Parliament published is marked as such, and the rest is ‡:
 
 - NIRA's **Partner Management System** is live, for institutions doing electronic KYC ([allAfrica][nins]).
 - NIRA said it would stop verifying IDs by email from 15 October 2026 ([allAfrica][nins]). The same report also says email help continues during the transition, so its own account conflicts.
-- NIRA sent integration guidelines to 107 partners. By 28 October 2026, **10** were using the system ([Kampala Post][nins-kp]).
-- **A NIN alone may no longer be enough.** The report says data is released only for a NIN **with the customer's fingerprint or iris**, and attributes this to accounts on social media ([allAfrica][nins]). Two other reports support it in part: banks are installing "compatible biometric readers" ([Kampala Post][nins-kp], [The Cooperator][nins-coop]).
+- **From [Parliament][parl], 18 November 2026:** the Minister for Internal Affairs said banks must connect to the new system. NIRA had sent guidance to 107 partners, and by 28 October 2026 **10** were using it. The bankers' association reported that many banks were still installing "compatible biometric readers". If a card cannot be checked on the spot, the details can be checked through NIRA's "secure channel" or a Confirmation of Information Letter.
+- **A NIN alone may no longer be enough.** The allAfrica report says data is released only for a NIN **with the customer's fingerprint or iris**, and attributes this to accounts on social media ([allAfrica][nins]). The Minister's statement supports it in part, but does not say that every check needs a fingerprint or iris. We are asking NIRA ([#121](https://github.com/okavang0/Okavango/issues/121)).
 
 **Why this matters to us.** The NIN checks that Dojah, Smile ID and Trinsic describe take text only, with no fingerprint. We do not know whether those still reach NIRA, use another route or will change. Ask each provider before building an adapter that depends on one.
 
@@ -45,7 +45,7 @@ The Office of the Prime Minister issues refugee IDs, not NIRA. **We found docume
 - **Document check:** Didit lists the refugee identity card by name. Smile ID says its "resident ID" group includes refugee IDs.
 - **Checking with the issuer:** a [2022 study][cenfri] found remittance staff telephoning the Office to confirm each card, and paying nothing out if nobody answered. It called for a central database. We found no public API since.
 - **Is the card accepted?** The study says Schedule 5 of the National Payment Systems Regulations, 2021 lists the refugee card for some e-money accounts. We did not read the regulations.
-- **SIM cards:** the communications regulator allowed refugee documents in August 2019, then suspended them that October over forgery ‡ ([Daily Monitor][ucc-halt]). We could not confirm today's rule.
+- **SIM cards:** the communications regulator allowed refugee documents in August 2019, then suspended them that October over forgery ‡ ([Daily Monitor][ucc-halt]). Its December 2020 guidelines describe refugees registering again, with fingerprints checked against the UNHCR and Office of the Prime Minister database ‡ ([guidelines][ucc-2020]). If that is right, a way to check refugees against a register exists for telecoms. We could not confirm today's rule.
 
 ## Uganda Payment / payout providers
 
@@ -83,7 +83,7 @@ Research only. No transactions were made. Mobile money here means MTN and Airtel
 - Will Smile ID, MTN and pawaPay give sandbox access to someone with no company? Smile ID's docs [conflict](#uganda-kyc--id-verification-providers). Ask them directly.
 - What does Airtel's portal require for sandbox and live access in Uganda?
 - Is Prembly's Ugandan national ID check a registry check?
-- Two leads were not verified: UNIFID, which has a page on checking Ugandan NINs, and Yo! Payments, whose API page we could not open.
+- Three leads were not verified: UNIFID, which has a page on checking Ugandan NINs; Yo! Payments, whose API page we could not open; and [MasterID][masterid], which says it checks NINs directly with NIRA but whose developer pages we did not find.
 
 [didit-ug]: https://didit.me/solutions/countries/uganda/
 [didit-sandbox]: https://docs.didit.me/integration/sandbox-testing
@@ -100,8 +100,10 @@ Research only. No transactions were made. Mobile money here means MTN and Airtel
 [nira-pres]: https://id4africa.com/wp-content/uploads/2023/06/PS1-S3-5-Rosemary-Kisembo-NIRA-Uganda.pdf
 [nira-fees]: https://www.nira.go.ug/media/2024/10/SUMMARY-OF-THE-REGISTRATION-OF-PERSONS-FEES.pdf
 [nins]: https://allafrica.com/stories/202611180649.html
-[nins-kp]: https://www.kampalapost.com/articles/banks-ordered-to-adopt-new-nira-verification-system-amid-complaints-over-charges
-[nins-coop]: https://thecooperator.news/new-nira-system-set-to-tighten-security-in-banking-transactions/
+[parl]: https://www.africa-newsroom.com/press/uganda-new-national-identification-and-registration-authority-nira-system-set-to-tighten-security-in-banking-transactions
+[ucc-2020]: https://uccinfoblog.com/2020/12/05/the-uganda-communications-commission-operational-guidelines-on-sim-card-registration-in-uganda/
+[prembly-sandbox]: https://docs.prembly.com/developers/sandbox
+[masterid]: https://masterid.me/
 [cenfri]: https://cenfri.org/wp-content/uploads/UPDATED_dentity-verification-for-refugees-in-Uganda-note_Oct-2022.pdf
 [ucc-halt]: https://www.monitor.co.ug/uganda/news/national/ucc-halts-use-of-refugee-ids-to-register-sim-cards-1852206
 [prembly-kyc]: https://docs.prembly.com/guides/products/verification/kyc
