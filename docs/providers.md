@@ -31,3 +31,7 @@ Detailed research now lives in each country's `providers.md`, so changes are rou
 ## Ghana (`gh`)
 
 [Ghana provider research](../countries/gh/providers.md) — Baseline pending — [#77](https://github.com/okavang0/Okavango/issues/77).
+
+## Côte d'Ivoire (`ci`)
+
+[Côte d'Ivoire provider research](../countries/ci/providers.md) — KYC and payment provider research; open questions listed.
