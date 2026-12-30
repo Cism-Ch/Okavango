@@ -154,6 +154,18 @@ objects; it never executes PR code or downloads PR artifacts. It requires
 permission to comment on PRs, not to create or approve them. The workflow
 becomes active after this change is merged into the default branch.
 
+### Automatic country tracker synchronization
+
+The [six-country tracker (#24)](https://github.com/okavang0/Okavango/issues/24)
+is synchronized from the selected status in each of the six country READMEs
+on `main` after pushes, daily, or via the **Sync country status tracker**
+workflow. Its country checkboxes are checked at Spec done or later; regressions
+uncheck them. This is a separate write-enabled job, never triggered by unmerged
+PR code. It only edits the managed checklist, leaves the existing issues and
+surrounding discussion intact, and never approves or changes country statuses.
+Do not manually edit the managed checklist. The original research issue links
+remain for coordination, not as milestone acceptance criteria.
+
 ## Country provider research
 
 Update `countries/<code>/providers.md` for the affected country instead of adding provider tables to `docs/providers.md`. The [provider index](docs/providers.md) links to the country files; update it only when adding an approved country or when its baseline status changes.
