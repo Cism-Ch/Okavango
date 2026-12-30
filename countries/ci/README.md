@@ -65,7 +65,7 @@ Payment providers and rails are research only and not part of the current implem
 | Direct operator APIs | Orange Money Web Payment / M Payment is available in Côte d'Ivoire; Wave Business API (checkout, payout, balance, webhooks); MTN MoMo developer portal (Côte d'Ivoire availability to confirm); Moov Money public API to verify | To verify | [Orange Money Web Payment][orange-webpay], [Wave Business API][wave-api], [MTN MoMo API][mtn-momo] |
 | Instant payments / interoperability (PI-SPI) | BCEAO list of 30 September 2026: 38 Côte d'Ivoire participants — 25 banks, 3 SFDs (Baobab, Cofina, Finelle) and 10 non-bank providers: Connekt4, Djamo, Julaya, Moov Money, MTN Money, Orange Money, Paymetrust, Sycapay, Wave Côte d'Ivoire, Touchpoint Financial Services | Regional UEMOA system; to verify | [BCEAO PI-SPI participants][bceao-pi-spi] |
 | Card payments / interbank monetics | GIM-UEMOA (Groupement Interbancaire Monétique de l'UEMOA), created in 2003 by BCEAO and banks; regional card scheme and acceptance network | Regional UEMOA; international cards to verify | [GIM-UEMOA][gim], [BCEAO – monétique interbancaire][bceao-monetique] |
-| Bank transfers | To research | To verify | No official source checked yet |
+| Bank transfers | To research | To verify | `needs-source` — no official source checked yet |
 
 **Payment notes**
 
