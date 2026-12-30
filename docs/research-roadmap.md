@@ -4,7 +4,7 @@ This guide links to ongoing work; GitHub issues and Discussions are the source o
 
 ## Country research
 
-Follow [#24](https://github.com/okavang0/Okavango/issues/24) for the six-country ID and compliance tracker and [#13](https://github.com/okavang0/Okavango/issues/13) for providers. Reuse existing country pages and avoid duplicating research.
+Follow [#24](https://github.com/okavang0/Okavango/issues/24) for the seven-country ID and compliance tracker and [#13](https://github.com/okavang0/Okavango/issues/13) for providers. Reuse existing country pages and avoid duplicating research.
 
 | Country | ID formats | Compliance | Provider baseline or follow-up |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Follow [#24](https://github.com/okavang0/Okavango/issues/24) for the six-country
 | Botswana | [#9](https://github.com/okavang0/Okavango/issues/9) | [#11](https://github.com/okavang0/Okavango/issues/11) | [Botswana research](../countries/bw/providers.md); [#74](https://github.com/okavang0/Okavango/issues/74) |
 | Uganda | [#30](https://github.com/okavang0/Okavango/issues/30) | [#31](https://github.com/okavang0/Okavango/issues/31) | [Uganda research](../countries/ug/providers.md); [#76](https://github.com/okavang0/Okavango/issues/76); [#119](https://github.com/okavang0/Okavango/issues/119), [#120](https://github.com/okavang0/Okavango/issues/120), [#121](https://github.com/okavang0/Okavango/issues/121), [#122](https://github.com/okavang0/Okavango/issues/122), [#123](https://github.com/okavang0/Okavango/issues/123), [#124](https://github.com/okavang0/Okavango/issues/124), [#125](https://github.com/okavang0/Okavango/issues/125) |
 | Ghana | [#39](https://github.com/okavang0/Okavango/issues/39) | [#33](https://github.com/okavang0/Okavango/issues/33) | [Ghana research](../countries/gh/providers.md); [#77](https://github.com/okavang0/Okavango/issues/77) |
+| Côte d'Ivoire | [#131](https://github.com/okavang0/Okavango/issues/131) | [#132](https://github.com/okavang0/Okavango/issues/132), [#133](https://github.com/okavang0/Okavango/issues/133) | [Côte d'Ivoire table](../countries/ci/providers.md); [#13](https://github.com/okavang0/Okavango/issues/13), [#95](https://github.com/okavang0/Okavango/issues/95), [#134](https://github.com/okavang0/Okavango/issues/134) |
 
 The original ID and compliance tasks may be closed while official formats and other open questions remain unresolved. Use the country page's open questions to identify evidence gaps, and keep the issue checklists current.
 
@@ -28,6 +29,6 @@ The data model and draft API contract can progress before the stack decision. Pr
 
 ## Proposed countries
 
-The [country expansion discussion](https://github.com/okavang0/Okavango/discussions/71) explains the process. No country proposal is currently pending review. Côte d'Ivoire's onboarding is in review in [#72](https://github.com/okavang0/Okavango/issues/72), following [approval Discussion #103](https://github.com/okavang0/Okavango/discussions/103); its research is in [countries/ci](../countries/ci/README.md).
+The [country expansion discussion](https://github.com/okavang0/Okavango/discussions/71) explains the process. No country proposal is currently pending review. Côte d'Ivoire was onboarded in [#72](https://github.com/okavang0/Okavango/issues/72) following [approval Discussion #103](https://github.com/okavang0/Okavango/discussions/103); its research is in [countries/ci](../countries/ci/README.md).
 
 See [maintainer governance](../MAINTAINERS.md#new-country-requests) for the approval process.
