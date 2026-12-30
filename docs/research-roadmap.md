@@ -28,6 +28,6 @@ The data model and draft API contract can progress before the stack decision. Pr
 
 ## Proposed countries
 
-The [country expansion discussion](https://github.com/okavang0/Okavango/discussions/71) explains the process. Côte d'Ivoire is tracked in [#72](https://github.com/okavang0/Okavango/issues/72) and is a proposal, not an approved seventh country. A dedicated approval Discussion must be linked in its tracking issue, remain open for at least five days and have a recorded maintainer decision before implementation is scheduled.
+The [country expansion discussion](https://github.com/okavang0/Okavango/discussions/71) explains the process. No country proposal is currently pending review. Côte d'Ivoire was added in [#72](https://github.com/okavang0/Okavango/issues/72); its research is in [countries/ci](../countries/ci/README.md).
 
 See [maintainer governance](../MAINTAINERS.md#new-country-requests) for the approval process.

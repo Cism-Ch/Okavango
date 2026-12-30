@@ -1,11 +1,13 @@
 # Côte d'Ivoire (`ci`)
 
-> **Status:** 🟡 researching
+> **Status:** 🔴 not started · 🟡 **researching** · 🟢 spec done · 🔵 implementing · ✅ validators + adapters shipped
 > **Lead:** TBD
 
-Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
+Every fact on this page needs a source link. Unsourced or unverified details must be marked `needs-source` and treated as open questions, not confirmed facts.
 
-Sources were checked on 2026-12-24. Items marked "not confirmed" or "to verify" still need an issuer or other official source.
+Before proposing a status change, use the [country status definitions and Spec done acceptance checklist](../../MAINTAINERS.md#country-status-and-specification-completion) and record the completed checklist and evidence in the PR.
+
+Sources were checked on 2026-12-24. Unverified details are marked "not confirmed" or "to verify" and listed in [Open questions](#5-open-questions).
 
 ## 1. ID types
 
@@ -30,7 +32,7 @@ Sources were checked on 2026-12-24. Items marked "not confirmed" or "to verify" 
 
 ## 2. Verification providers
 
-Summary only. Detailed signup requirements and solo-developer sandbox checks belong in [docs/providers.md](../../docs/providers.md) once a Côte d'Ivoire section exists. In alphabetical order. A listing is not a recommendation.
+The full KYC and payment provider comparison, including sandbox access, sign-up requirements and open gaps, is in [Côte d'Ivoire provider research](providers.md). Summary in alphabetical order; a listing is not a recommendation.
 
 | Provider | ID types covered | Sandbox? | Docs |
 |---|---|---|---|
@@ -86,7 +88,7 @@ This is a sourced overview, not legal advice. Summaries marked "to confirm" stil
 ### Law and regulators
 
 - **Data protection law:** Law No. 2013-450 of 19 June 2013 on personal data protection ([ARTCI law page][artci-law], [English text][artci-law-en]); ARTCI's laws page lists it as the data protection law in force ([ARTCI laws][artci-laws]). A civil-society report (LONDA 2025) says the law was revised in December 2024 to align with the Malabo Convention ([LONDA report][paradigm-londa]); no amending text was found on ARTCI's official laws page checked on 2026-12-24. Confirm before relying on that claim.
-- **Data protection authority:** ARTCI. Its official data protection portal says the missions of the data protection authority are carried out by ARTCI under Article 46 of Law No. 2013-450 ([Autorité de protection – Présentation][autorite-presentation], [ARTCI missions][artci-missions], [ARTCI 2023 activity report][artci-report-2023]). Didit's Côte d'Ivoire page names "CNIL-CI"; no official Ivorian source for that name was found, so treat it as a provider error ([Didit Côte d'Ivoire][didit-ci]).
+- **Data protection regulator:** ARTCI. Its official data protection portal says the missions of the data protection authority are carried out by ARTCI under Article 46 of Law No. 2013-450 ([Autorité de protection – Présentation][autorite-presentation], [ARTCI missions][artci-missions], [ARTCI 2023 activity report][artci-report-2023]). Didit's Côte d'Ivoire page names "CNIL-CI"; no official Ivorian source for that name was found, so treat it as a provider error ([Didit Côte d'Ivoire][didit-ci]).
 - **AML/CFT/FP:** Ordonnance n°2023-875 of 23 November 2023 on combating money laundering, terrorism financing and proliferation financing, transposing UEMOA Directive 01/2023/CM/UEMOA ([CENTIF text][centif-ordonnance]); GIABA's follow-up report states that it repeals and replaces Law No. 2016-992 of 14 November 2016 ([GIABA follow-up report][giaba-followup]). Confirm the replacement in the consolidated text. CENTIF-CI is the financial intelligence unit ([CENTIF presentation][centif-presentation], [CENTIF legal framework][centif-legal]).
 - **KYC and payments supervision:** BCEAO authorises e-money institutions in UEMOA and issued three instructions on 18 March 2025:
   - Instruction n°003-03-2025 on identification, identity verification and know-your-customer obligations for financial institutions; Article 13 allows remote onboarding under conditions ([BCEAO 003-03-2025][bceao-003]).
@@ -98,8 +100,8 @@ This is a sourced overview, not legal advice. Summaries marked "to confirm" stil
 
 - **Prior declaration:** processing of personal data is subject to a prior declaration to the data protection authority, which issues a receipt ([Law No. 2013-450][artci-law]).
 - **Prior authorisation:** certain processing needs prior authorisation, including biometric data processing, processing for public-interest historical, statistical or scientific purposes, and transfers to third countries ([Autorité de protection notice][autorite-auth-notice]). A transfer request must be filed before transferring data outside CEDEAO ([Autorité de protection transfer notice][autorite-transfer-notice]).
-- **Consent and transparency:** ARTCI's guidance says companies must obtain individuals' consent before collecting data and explain how it will be used, with purpose limitation ([ARTCI data protection page][artci-protection]). Detailed consent conditions, data-subject rights and retention rules still need extracting from Law No. 2013-450 and the authority's forms.
-- **Data retention and breaches:** not yet summarised from the official texts; see open questions.
+- **Consent requirements and transparency:** ARTCI's guidance says companies must obtain individuals' consent before collecting data and explain how it will be used, with purpose limitation ([ARTCI data protection page][artci-protection]). Detailed consent conditions, data-subject rights and retention rules still need extracting from Law No. 2013-450 and the authority's forms.
+- **Data retention rules and breaches:** not yet summarised from the official texts; see [Open questions](#5-open-questions).
 
 ### KYC / AML and payment rules
 
@@ -111,18 +113,20 @@ This is a sourced overview, not legal advice. Summaries marked "to confirm" stil
 
 ## 5. Open questions
 
-- What are the official ONECI rules for NNI format (character set, whether always numeric, check digit) and for old-format CNI numbers? ONECI and CEI examples are illustrative and do not settle a checksum.
-- What are the official formats and checksums for passports, driving licences and CEI voter numbers? Direct page checks for CEI failed earlier; re-verify its current documents.
-- Which ONECI residence products (CEDEAO resident card, provisional/temporary residence titles, residence certificate) and supporting documents (attestation d'identité) are accepted for KYC, and by which issuers?
-- Which providers have live government-record checks (ONECI Connect/RNPP access, Smile ID Enhanced, Prembly, Youverify, Trinsic) rather than document-only checks, and can a solo developer get sandbox access?
-- Does CheckID publish working API docs for Côte d'Ivoire? Do Bizao, InTouch and global document-only vendors (Sumsub, Veriff, Onfido/Entrust, Regula) cover Côte d'Ivoire, and with what evidence?
-- Is Law No. 2013-450 still the only data protection text in force, or was a December 2024 revision adopted? What are the current ARTCI declaration/authorisation/transfer forms and fees?
-- What are the detailed consent, retention, breach-notification and data-subject-rights rules under Law No. 2013-450 and ARTCI guidance?
-- What customer due-diligence levels, accepted ID documents and remote-onboarding conditions follow from BCEAO Instruction n°003-03-2025?
-- What are the AML/CFT reporting thresholds and obligations under Ordonnance n°2023-875 and CENTIF guidance?
-- What are the mobile-money KYC tiers and the effective date of the 2026 e-money ceilings instruction?
-- Which banks, fintechs and APIs are on the current PI-SPI and approved business-API lists for Côte d'Ivoire, and what are the card (GIM-UEMOA) and bank-transfer rails?
-- What is the full, dated list of bank–telecom/technology partnerships, and which cross-border payment or remittance rails are available to Ivorian users?
+These gaps do not block the rest of the research page from being used. Focused follow-up issues will be opened after approval; #72 is the current tracking request.
+
+| Gap | Spec impact | Tracking issue | Implementation impact |
+| --- | --- | --- | --- |
+| Official ONECI rules for the NNI character set and checksum, and which old-format CNIs remain valid. ONECI and CEI examples are illustrative and do not settle a checksum | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72) | No validator may reject a number on format alone. Do not implement a checksum until ONECI publishes the rule |
+| Official formats and checksums for passports, driving licences and CEI voter numbers. CEI page checks failed earlier; re-verify its current documents | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72) | No format validators for these IDs |
+| KYC acceptance of ONECI residence products (CEDEAO resident card, provisional/temporary residence titles, residence certificate) and the attestation d'identité, and by which issuers | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72) | Treat these as supporting documents only until acceptance and issuers are confirmed |
+| Live government-record checks and solo-developer sandbox access across providers (ONECI Connect/RNPP, Smile ID Enhanced, Prembly, Youverify, Trinsic, CheckID and unreviewed global vendors) | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72), [#13](https://github.com/okavang0/Okavango/issues/13) | Registry adapters wait on provider access and sandbox evidence. Document checks and documented sandboxes can proceed |
+| Whether Law No. 2013-450 was revised in December 2024, and current ARTCI declaration/authorisation/transfer forms and fees | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72) | Compliance map remains based on Law No. 2013-450. Confirm before relying on any revision |
+| Detailed consent, retention, breach-notification and data-subject-rights rules under Law No. 2013-450 and ARTCI guidance | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72) | Define conservative retention and breach procedures; do not claim exact periods |
+| Customer due-diligence levels, accepted documents and remote-onboarding conditions under BCEAO Instruction n°003-03-2025 | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72) | Remote KYC must meet Article 13 conditions; detailed tier mapping deferred |
+| AML/CFT reporting thresholds and obligations under Ordonnance n°2023-875 and CENTIF guidance | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72) | Compliance notes only; no automated reporting is in scope |
+| Mobile-money KYC tiers and the effective date of the 2026 BCEAO e-money ceilings instruction | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72) | Payments are research only; no implementation impact for the first release |
+| PI-SPI approved business-API list, GIM-UEMOA card rails, bank transfers, bank–telecom partnerships and cross-border/remittance rails | Non-blocking | [#72](https://github.com/okavang0/Okavango/issues/72) | Payments are research only; document rails without implementing payment execution |
 
 [oneci]: https://www.oneci.ci/
 [oneci-nni]: https://www.oneci.ci/actualites/1666023661

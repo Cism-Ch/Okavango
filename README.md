@@ -12,7 +12,7 @@ okavango is an open-source toolkit for **KYC / identity verification** across Af
 
 ## Status
 
-🌱 **Early days.** We're scoping the first six countries:
+🌱 **Early days.** We're scoping the first seven countries:
 
 | Country | Code | Focus | Folder |
 |---|---|---|---|
@@ -22,6 +22,7 @@ okavango is an open-source toolkit for **KYC / identity verification** across Af
 | 🇧🇼 Botswana | `bw` | ID formats, verification providers, compliance | [`countries/bw`](countries/bw) |
 | 🇺🇬 Uganda | `ug` | ID formats, verification providers, compliance | [`countries/ug`](countries/ug) |
 | 🇬🇭 Ghana | `gh` | ID formats, verification providers, compliance | [`countries/gh`](countries/gh) |
+| 🇨🇮 Côte d'Ivoire | `ci` | ID formats, verification providers, compliance | [`countries/ci`](countries/ci) |
 
 **Country status legend:** 🔴 not started · 🟡 researching · 🟢 spec done · 🔵 implementing · ✅ validators + adapters shipped.
 
@@ -43,7 +44,8 @@ your app ──► okavango (one interface)
                  ├── countries/za ──► ZA providers
                  ├── countries/bw ──► BW providers
                  ├── countries/ug ──► UG providers
-                 └── countries/gh ──► GH providers
+                 ├── countries/gh ──► GH providers
+                 └── countries/ci ──► CI providers
 ```
 
 > **Stack:** still open. Propose and vote in [Discussions](../../discussions) before we write the core.
