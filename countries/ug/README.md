@@ -5,7 +5,7 @@
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
 
-Sources were first checked on 2026-12-22, and some of them again on 2026-12-29. A ‡ marks a claim we read only in a search engine's summary of the page, because the page itself would not load or was not opened. Check those before you build on them.
+Sources were first checked on 2026-12-22, and some of them again on 2026-12-29 and 2026-12-30. A ‡ marks a claim we read only in a search engine's summary of the page, because the page itself would not load or was not opened. Check those before you build on them.
 
 ## 1. ID types
 
@@ -16,7 +16,7 @@ Sources were first checked on 2026-12-22, and some of them again on 2026-12-29. 
 | Alien identification number and card | NIRA | NIRA decides the form. Length not found | Not found | [Act sections 72 and 73][ropa], [regulation 18(2)][ropa-regs] |
 | Refugee identification document (carries an identity number) | Commissioner for Refugees | Not found in the regulations. 12 digits, the first three for location (2018 report) | Not found | [Refugees Regulations, 2010, regulation 42][ref-regs], [World Bank ID4D][id4d] |
 | Passport (each has a serial number) | Passport Control Officer, for the citizenship and immigration board | No official source. See [contributor reports](#shapes-reported-by-contributors) | Not found | [Citizenship and Immigration Control Act, section 40][ucic], [Passport Regulations, 2004, regulation 10][pass-regs] |
-| Driving licence (formerly "driving permit") | Ministry of Works and Transport | No official source. See [contributor reports](#shapes-reported-by-contributors) | Not found | [2023 amendment regulations][licence-regs] |
+| Driving licence (formerly "driving permit") | Ministry of Works and Transport, through the [Uganda Driver Licensing System][udls], which the Uganda Security Printing Company runs | No official source. See [contributor reports](#shapes-reported-by-contributors) | Not found | [2023 amendment regulations][licence-regs] |
 | Tax Identification Number (TIN) | Uganda Revenue Authority (URA) | 10 digits | Not found | [URA][tin] |
 | Voter number | Electoral Commission | Not found. No official source read | Not found | [Dojah voter lookup][dojah-voter] |
 
@@ -79,6 +79,18 @@ Prembly also lists a Ugandan national ID check, but not which kind.
 | REPSS: settlement among COMESA countries | COMESA | Yes | [UNCDF assessment][uncdf] |
 | PAPSS: payments in African currencies. KCB Bank Uganda added it on 16 December 2026 | PAPSS, through member banks | Yes | [Ecofin][papss] |
 
+**Who can use PAPSS.** PAPSS's own [June 2026 list][papss-list] names Salaam Bank, Stanbic Bank and UBA as able to send and receive. By December 2026, [Ecofin][papss] counted five, adding Cairo Bank and KCB Bank Uganda. Another 22 banks and three mobile wallets, which PAPSS does not name, can only receive, up to UGX 5,000,000 a transaction.
+
+**Mobile money limits.** The central bank sets account types and limits by regulation (National Payment Systems Act, [section 56][nps-act]). MTN's [key facts document][mtn-limits] gives three account levels. All amounts are in UGX.
+
+| MTN account level | Largest single transaction | Largest daily transfer | Largest daily balance |
+|---|---|---|---|
+| Low value | 1,000,000 | 3,000,000 | 3,000,000 |
+| Medium value | Misprinted as "3,0000,000" | 10,000,000 | 10,000,000 |
+| High value | 5,000,000 | 20,000,000 | 20,000,000 |
+
+We found no official page for Airtel's limits.
+
 **Cheque limit is falling.** From 1 January 2027 the largest interbank shilling cheque drops from UGX 10 million to UGX 5 million ([report][switch], [Bank of Uganda questions and answers][cheque]).
 
 **No national switch yet.** The Bank of Uganda's planned National Payment Switch, meant to connect banks and mobile money, is long delayed ([CEO East Africa][switch]). Do not assume bank-to-wallet transfers interoperate.
@@ -90,6 +102,8 @@ Prembly also lists a Ugandan national ID check, but not which kind.
 This is a sourced overview, not legal advice. Numbers are from the [Data Protection and Privacy Act, 2019][dppa] unless marked "regulation" ([Data Protection and Privacy Regulations, 2021][dpr]), AMLA (the Anti-Money Laundering Act, 2013, as replaced by the [2017 amendment][aml-2017]) or AML regulation (the [2023 amendment regulations][aml-regs-2023]). The copies linked are not all on official sites.
 
 ### Law and regulators
+
+**Section numbers here follow the Acts as passed.** A revised edition of Uganda's principal laws took effect on [1 July 2024][revised]. We have not compared its section numbers with these, so check them before quoting a section in a legal document.
 
 - **Data protection law:** Data Protection and Privacy Act, 2019, and the [2021 regulations][dpr] (S.I. No. 21 of 2021).
 - **Data protection regulator:** the Personal Data Protection Office, under the National Information Technology Authority (sections 2 and 4).
@@ -118,8 +132,9 @@ These bind "accountable persons" as AMLA defines them.
 
 - Keep personal data no longer than necessary, unless the law, a lawful purpose, a contract or the person's consent allows it (section 18).
 - **Accountable persons keep records for at least ten years**, counted from when the identity evidence was obtained, the date of a transaction or correspondence, or the end of the relationship, whichever is later (AMLA section 7).
+- **Licensed payment service providers keep records of all payment transactions for at least ten years,** and need the central bank's approval to destroy them (National Payment Systems Act, [section 63][nps-act]).
 - A person may ask you to correct or delete data, including data you no longer have authority to keep. Answer within seven days (regulation 29).
-- Retention periods for other sectors, such as payments or telecoms, were not checked.
+- We found no fixed retention period for telecoms.
 
 ### Sending data abroad
 
@@ -138,11 +153,11 @@ None of these gaps stops the rest of the page from being used. Each one names th
 | Gap | Spec impact | Tracking issue | Implementation impact |
 |---|---|---|---|
 | Official length and characters of the NIN, alien identification number and card number, any check digit, and whether the card number changed on cards issued from 2025 | Non-blocking | [#119](https://github.com/okavang0/Okavango/issues/119) | No validator may reject a number on format alone. The [`CM`/`CF` pattern](#1-id-types) may only warn |
-| Official formats of passport, driving licence, refugee ID and voter numbers, and who issues driving licences day to day | Non-blocking | [#120](https://github.com/okavang0/Okavango/issues/120) | No format validators for these four IDs |
+| Official formats of passport, driving licence, refugee ID and voter numbers | Non-blocking | [#120](https://github.com/okavang0/Okavango/issues/120) | No format validators for these four IDs |
 | Whether NIRA now needs a [fingerprint or iris](providers.md#nira-access-changed-in-2026) with a NIN, and its current prices and terms for a private company | Non-blocking | [#121](https://github.com/okavang0/Okavango/issues/121) | Live NIN registry adapters wait. Document checks and sandbox work can go on |
 | Whether a refugee ID can be checked against the issuer's records. We found [document checks only](providers.md#refugee-ids) | Non-blocking | [#122](https://github.com/okavang0/Okavango/issues/122) | No registry check for refugee IDs. Results must say that no record was checked |
-| Whether sending data abroad needs adequacy and consent or either one, whether the Act changed after 2019 or was renumbered in the 2023 revised editions, and retention rules for payments and telecoms | Non-blocking | [#123](https://github.com/okavang0/Okavango/issues/123) | Meet both conditions before sending data abroad. No fixed retention period for payments or telecoms |
-| Which Ugandan banks and wallets can use PAPSS, and the mobile money limits | Non-blocking | [#124](https://github.com/okavang0/Okavango/issues/124) | None in the first release. Payment rails are research only |
+| Whether sending data abroad needs adequacy and consent or either one, whether the Act changed after 2019 or was renumbered in the revised edition in force since 1 July 2024, and any retention rule for telecoms | Non-blocking | [#123](https://github.com/okavang0/Okavango/issues/123) | Meet both conditions before sending data abroad. No fixed retention period for telecoms |
+| Which banks and wallets can only receive through PAPSS, and Airtel's mobile money limits | Non-blocking | [#124](https://github.com/okavang0/Okavango/issues/124) | None in the first release. Payment rails are research only |
 | Sandbox access and coverage for Smile ID, MTN, pawaPay, Airtel and Prembly | Non-blocking | [#125](https://github.com/okavang0/Okavango/issues/125), [#95](https://github.com/okavang0/Okavango/issues/95) | Choose another provider for sandbox tests until these are answered |
 
 The Anti-Money Laundering Act was also amended [in 2022][aml-2022], in sections this page does not use.
@@ -159,6 +174,7 @@ The Anti-Money Laundering Act was also amended [in 2022][aml-2022], in sections 
 [ropa-regs]: https://www.nira.go.ug/media/2022/08/Registration-of-Persons-SI-2015.pdf
 [ref-regs]: https://www.ecoi.net/en/file/local/1237978/1930_1414507514_544e4f154.pdf
 [licence-regs]: https://works.go.ug/wp-content/uploads/2026/04/Traffic-and-Road-Safety-Driving-Tests-and-Special-Provisions-for-Drivers-of-Public-Service-Vehicles-and-Goods-Vehicles-Amendment-Regulations-2023.pdf
+[udls]: https://udls.co.ug/about-us/
 [tin]: https://ura.go.ug/en/domestic-taxes/tin-application/tin-registration-individual/
 [dojah-nin]: https://docs.dojah.io/api-reference/individual-verification/uganda/nin
 [dojah-voter]: https://docs.dojah.io/api-reference/individual-verification/uganda/voter-id
@@ -168,6 +184,10 @@ The Anti-Money Laundering Act was also amended [in 2022][aml-2022], in sections 
 [momo]: https://momodeveloper.mtn.com/
 [airtel]: https://developers.airtel.africa/
 [papss]: https://www.ecofinagency.com/news-finances/1712-61955-africas-local-currency-payment-system-adds-kcb-in-uganda
+[papss-list]: https://papss.com/wp-content/uploads/2026/06/PAPSS-PAYMENTS-NETWORK-COVERAGE_JUNE2026-5.pdf
+[mtn-limits]: https://www.mtn.co.ug/helppersonal/key-facts-document/
+[nps-act]: https://bills.parliament.ug/attachments/National%20Payments%20Systems%20Act,%202020.pdf
+[revised]: https://justice.go.ug/launch-of-the-7th-revised-edition-of-the-principal-laws-of-uganda/
 [switch]: https://www.ceo.co.ug/bank-of-ugandas-vital-payments-switch-stuck-in-limbo-amid-lobbying-claims-and-competing-business-interests/
 [cheque]: https://bou.or.ug/uploads/FA_Qs_Reduction_in_interbank_cheque_value_limits_4703e53fa3.pdf
 [dppa]: https://library.health.go.ug/file-download/download/public/1274
